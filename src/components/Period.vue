@@ -24,7 +24,7 @@
       {{ period.textArr[0] }}
     </span>
     <span v-if="period.precip > 0" class="rain smaller">
-      {{ period.precip }}{{ metric ? 'mm' : 'in' }}
+      {{ Math.round(period.precip * 100) / 100 }}{{ metric ? 'mm' : 'in' }}
     </span>
     <div style="clear:both;"></div>
     <span class="hum" v-if="serious">
@@ -33,6 +33,7 @@
     <span v-if="serious" class="wind">
       <span class="dir smaller">{{ Math.min(...period.windArr) }}~</span>
       {{ Math.max(...period.windArr) }}
+      <span class="smaller">{{ metric? 'km' : 'mi' }}</span>
     </span>
     <div
       v-if="!isDay && dayBreak"

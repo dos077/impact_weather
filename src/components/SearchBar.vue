@@ -30,7 +30,7 @@
         <button
           @click.prevent="searchSubmit"
           class="btn-search"
-          style="height: 52px; width:52px; font-size: 1em; border-radius: 50%;"
+          style="height: 48px; width:48px; font-size: 1em; border-radius: 50%;"
         >
           🔍
         </button>
@@ -42,7 +42,7 @@
         <button
           @click="searchGps"
           class="btn-search"
-          style="height: 52px; width:52px; font-size: 1em; border-radius: 50%;"
+          style="height: 48px; width:48px; font-size: 1em; border-radius: 50%;"
         >
           🌐
         </button>
@@ -156,7 +156,7 @@ export default {
     .search-input {
       width: 256px;
       height: 52px;
-      padding: 10px;
+      padding: 6px 10px 8px;
       margin: 0;
       font-size: 20px;
       border: solid 2px;

@@ -1,5 +1,7 @@
 <template>
-  <div :class="{ 'day': isDay, 'night': !isDay }">
+  <div :class="{ 'day': isDay, 'night': !isDay }"
+    style="display: grid"
+  >
     <div
       class="header"
     >
