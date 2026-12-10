@@ -1,12 +1,12 @@
 <template>
   <section>
     <period-block
-      v-for="(period, index) in periods"
+      v-for="(period) in periods"
       :key="period.timeArr[0]"
       :period="period"
-      :last="index === 0 ? undefined : periods[index - 1]"
       :serious="serious"
       :metric="metric"
+      :location="location"
       :isDay="isDay"
     />
   </section>
@@ -31,7 +31,7 @@ const combineHours = (hours, metric) => {
 
 export default {
   name: 'FutureForecast',
-  props: ['loading', 'weather', 'metric', 'serious', 'isDay'],
+  props: ['loading', 'weather', 'location', 'metric', 'serious', 'isDay'],
   components: { PeriodBlock },
   computed: {
     periods() {

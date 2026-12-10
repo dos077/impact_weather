@@ -12,5 +12,28 @@ export default {
   showWind: ({ kph, mph }, metric) => {
     if (metric) return `${kph}kph`;
     return `${mph}mph`;
-  }
+  },
+  getLocalHour: (date, timeZone) => {
+    const hrString = new Intl.DateTimeFormat("en-US", {
+      hour: 'numeric',
+      hourCycle: 'h23',
+      timeZone,
+    }).format(date)
+    return parseInt(hrString)
+  },
+  getLocalDate: (date, timeZone) => {
+    return new Intl.DateTimeFormat("en-us", {
+      month: 'short',
+      day: "numeric",
+      hour: 'numeric',
+      minute: 'numeric',
+      timeZone,
+    }).format(date)
+  },
+  getLocalWeekday: (date, timeZone) => {
+    return new Intl.DateTimeFormat("en-us", {
+      weekday: "long",
+      timeZone,
+    }).format(date)
+  },
 };

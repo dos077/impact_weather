@@ -1,14 +1,16 @@
 <template>
   <div
+    v-if="dayBreak"
+    class="new-day"
+  >
+    <span :class="isDay ? 'day' : 'night'">
+      {{ dayBreak }}
+    </span>
+  </div>
+  <div
     class="period"
     :class="periodDay ? 'day' : 'night'"
   >
-    <div
-      v-if="isDay && dayBreak"
-      class="new-day"
-    >
-      <span>{{ dayBreak }}</span>
-    </div>
     <span class="name">
       {{ timePeriod }}
     </span>
@@ -35,23 +37,19 @@
       {{ Math.max(...period.windArr) }}
       <span class="smaller">{{ metric? 'km' : 'mi' }}</span>
     </span>
-    <div
-      v-if="!isDay && dayBreak"
-      class="new-day"
-    >
-      <span>{{ dayBreak }}</span>
-    </div>
   </div>
 </template>
 
 <script>
-
-const weekDays = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+import helperMethods from '../helper/methods'
+const { getLocalHour, getLocalWeekday } = helperMethods;
+const newDayOffset = 3;
 
 export default {
   name: 'PeriodBlock',
   props: {
     period: Object,
+    location: Object,
     serious: Boolean,
     isDay: Boolean,
     metric: Boolean,
@@ -60,17 +58,28 @@ export default {
     startTime() {
       return this.period.timeArr[0]
     },
+    startHour() {
+      const date = this.startTime
+      const timeZone = this.location.tz_id
+      return getLocalHour(date, timeZone)
+    },
     endTime() {
       return this.period.timeArr[this.period.timeArr.length - 1]
     },
+    endHour() {
+      const date = this.endTime
+      const timeZone = this.location.tz_id
+      return getLocalHour(date, timeZone)
+    },
     periodDay() {
-      const { startTime, endTime } = this
-      const start = startTime.getHours();
-      const end = endTime.getHours();
-      return end > 7 && start < 17;
+      const { timeArr } = this.period
+      const mid = timeArr[Math.round(timeArr.length / 2) - 1]
+      const timeZone = this.location.tz_id
+      const midHr = getLocalHour(mid, timeZone)
+      return midHr > 6 && midHr < 18;
     },
     timePeriod() {
-      const hour = this.startTime.getHours();
+      const hour = this.startHour;
       if (hour === 0) return 'Midnight';
       if (hour < 4) return (this.serious) ? 'Predawn' : 'Midnight';
       const names = 'Dawn Morning Miday Afternoon Evening Night Midnight Midnight'.split(' ');
@@ -81,11 +90,10 @@ export default {
       return names[index];
     },
     dayBreak() {
-      const { startTime, endTime } = this
-      const startDay = startTime.getDay();
-      const endDay = endTime.getDay();
-      if (startDay === endDay) return false;
-      return `${weekDays[endDay]}`
+      const { startHour } = this
+      const periodN = this.period.timeArr.length
+      if (startHour < newDayOffset || startHour >= periodN + newDayOffset) return false;
+      return getLocalWeekday(this.endTime, this.location.tz_id)
     },
   },
 };
@@ -160,22 +168,20 @@ export default {
   .smaller {
     font-size: 20px;
   }
-  .new-day {
-    position: relative;
-    left: -16px;
-    height: 1.5em;
-    margin: -1em 0 1em;
-    clear: both;
-    font-size: 0.8em;
-    span {
-      display: inline-block;
-      margin: .2rem .6rem 0;
-    }
+}
+.new-day {
+  position: relative;
+  clear: both;
+  margin: 1em 0 0;
+  font-size: 1em;
+  span {
+    display: inline-block;
+    padding: 0.75rem 1rem 0.5rem 0.5rem;
   }
-  &.night{
-    .new-day {
-      top: 22px;
-    }
+}
+&.night{
+  .new-day {
+    top: 22px;
   }
 }
 </style>

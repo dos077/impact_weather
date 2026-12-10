@@ -38,9 +38,8 @@ const getWeather = async (location) => {
     return { error: 'invalid search location' }
   }
   const response = await fetch(url)
-  const parsed = {}
   const rawData = await response.json();
-  parsed.location = rawData.location
+  const parsed = { location: rawData.location }
   const { current, forecast } = rawData
   const today = forecast.forecastday[0].day
   parsed.current = {

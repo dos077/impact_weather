@@ -25,6 +25,8 @@
 </template>
 
 <script>
+import methods from '../helper/methods'
+
 export default {
   name: 'LocationBar',
   props: ['searching', 'location', 'current', 'isDay', 'metric'],
@@ -32,12 +34,13 @@ export default {
     date() {
       if (!this.current) return '';
       const { time } = this.current
-      const dateArr = time.toDateString().split(' ')
+      return methods.getLocalDate(time, this.location.tz_id)
+      /* const dateArr = time.toDateString().split(' ')
       let hr = time.getHours();
       if (!this.metric && hr > 12) hr -= 12;
       const min = time.getMinutes();
       const minStr = min.toString().padStart(2, '0')
-      return `${dateArr[1]} ${dateArr[2]}, ${hr}:${minStr}`;
+      return `${dateArr[1]} ${dateArr[2]}, ${hr}:${minStr}`; */
     },
     btnColor() {
       return (this.isDay) ? '#373832' : '#dbd5d2';

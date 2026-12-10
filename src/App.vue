@@ -49,6 +49,7 @@
         v-if="future"
         :loading="loading"
         :weather="future"
+        :location="location"
         :metric="metric"
         :serious="serious"
         :isDay="isDay"
